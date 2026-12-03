@@ -1,0 +1,38 @@
+# Estate build: Mineflayer on Minecraft 26.3 with the pinned estate-26.3
+# branches of our forks (the upstream 26.3 PRs, unmerged upstream yet). Same
+# install recipe and test command as upstream's CI on PrismarineJS/mineflayer#4206.
+name: estate-26.3
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [estate-26.3]
+
+jobs:
+  test-26-3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+          java-package: jre
+      - run: npm install
+      - run: >-
+          npm install --no-save
+          github:Crash-Testers-Anonymous/node-minecraft-protocol#estate-26.3
+          github:Crash-Testers-Anonymous/prismarine-chunk#estate-26.3
+          github:Crash-Testers-Anonymous/prismarine-physics#estate-26.3
+      - run: |
+          cd node_modules/minecraft-data
+          mv minecraft-data minecraft-data-old
+          git clone -b estate-26.3 --depth 1 https://github.com/Crash-Testers-Anonymous/minecraft-data
+          node bin/generate_data.js
+      - run: npm run lint
+      - name: Tests on 26.3 (internal + external)
+        run: npm run mocha_test -- --retries 3 -g "26.3v"
