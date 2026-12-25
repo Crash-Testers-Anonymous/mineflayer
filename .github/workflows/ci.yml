@@ -71,7 +71,7 @@ jobs:
       # comment listing tests it made more than 2x slower than all of them
       # (test/common/compareDurations.js).
       - name: Restore duration baseline
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: durations
           key: durations-${{ strategy.job-index }}-${{ github.sha }}
@@ -140,7 +140,7 @@ jobs:
 
       - name: Save duration baseline
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: durations
           key: durations-${{ strategy.job-index }}-${{ github.sha }}
