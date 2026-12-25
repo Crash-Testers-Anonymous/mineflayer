@@ -4,7 +4,11 @@ on:
   push:
     branches:
       - master
+  # Not for PRs into estate-* branches: this stock job installs minecraft-protocol from an upstream git branch over
+  # SSH (the runner has no key) and uses the published minecraft-data, which has no 26.3/26.4. Those branches are
+  # checked by their estate-26.x workflow, which pins our forks and data and runs the internal and external suites.
   pull_request:
+    branches: [master]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref_name }}-${{ github.event.pull_request.number || github.run_id }}
