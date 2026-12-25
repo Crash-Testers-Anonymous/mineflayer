@@ -1,0 +1,18 @@
+diff --git a/node_modules/prismarine-windows/index.js b/node_modules/prismarine-windows/index.js
+index ff50987..0ad70b1 100644
+--- a/node_modules/prismarine-windows/index.js
++++ b/node_modules/prismarine-windows/index.js
+@@ -19,6 +19,13 @@ function loader (registryOrVersion) {
+     if (registry.version['>=']('1.20.3')) {
+       windows['minecraft:crafter_3x3'] = { type: protocolId++, inventory: { start: 10, end: 45 }, slots: 46, craft: -1, requireConfirmation: true }
+     }
++    if (registry.version['>=']('26.4')) {
++      // estate (EOM-22): 26.4 inserts the jukebox menu here (protocol id 8), so every later menu id moves up
++      // by one. Without it a crafting table opens as 'enchantment', an enchanting table as 'furnace', and so on.
++      // Upstream has this in PrismarineJS/prismarine-windows#143 (open, no release). The layout of the jukebox
++      // menu itself is a placeholder: only its id matters for the menus after it.
++      windows['minecraft:jukebox'] = { type: protocolId++, inventory: { start: 27, end: 62 }, slots: 63, craft: -1, requireConfirmation: true }
++    }
+     windows['minecraft:anvil'] = { type: protocolId++, inventory: { start: 3, end: 38 }, slots: 39, craft: 2, requireConfirmation: true }
+     windows['minecraft:beacon'] = { type: protocolId++, inventory: { start: 1, end: 36 }, slots: 37, craft: -1, requireConfirmation: true }
+     windows['minecraft:blast_furnace'] = { type: protocolId++, inventory: { start: 3, end: 38 }, slots: 39, craft: 2, requireConfirmation: true }

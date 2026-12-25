@@ -33,6 +33,9 @@ jobs:
           mv minecraft-data minecraft-data-old
           git clone -b estate-26.4 --depth 1 https://github.com/Crash-Testers-Anonymous/minecraft-data
           node bin/generate_data.js
+      # 26.4 adds the jukebox menu at id 8, which shifts every later menu id in prismarine-windows 2.10.0
+      # (upstream: PrismarineJS/prismarine-windows#143, open, no release). Mindcraft carries the same patch.
+      - run: patch -p1 < .github/estate/prismarine-windows+2.10.0.patch
       - run: npm run lint
       - name: Tests on 26.4 (internal + external)
         run: npm run mocha_test -- --retries 3 -g "26.4v"
