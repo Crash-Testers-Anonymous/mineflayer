@@ -17,7 +17,7 @@ jobs:
     steps:
     - uses: actions/checkout@v2
     - name: Use Node.js 22.x
-      uses: actions/setup-node@v1.4.4
+      uses: actions/setup-node@v7.2.0
       with:
         node-version: 24
     - run: npm i && npm run lint
@@ -30,7 +30,7 @@ jobs:
     steps:
     - uses: actions/checkout@v2
     - name: Use Node.js 22.x
-      uses: actions/setup-node@v1.4.4
+      uses: actions/setup-node@v7.2.0
       with:
         node-version: 24
     - id: set-matrix
@@ -56,7 +56,7 @@ jobs:
     steps:
       - uses: actions/checkout@v2
       - name: Use Node.js 22.x
-        uses: actions/setup-node@v1.4.4
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
       - name: Setup Java JDK
