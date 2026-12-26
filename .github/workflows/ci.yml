@@ -19,7 +19,7 @@ jobs:
     - name: Use Node.js 22.x
       uses: actions/setup-node@v1.4.4
       with:
-        node-version: 24
+        node-version: 26
     - run: npm i && npm run lint
   
   PrepareSupportedVersions:
@@ -32,7 +32,7 @@ jobs:
     - name: Use Node.js 22.x
       uses: actions/setup-node@v1.4.4
       with:
-        node-version: 24
+        node-version: 26
     - id: set-matrix
       run: |
         node -e "
@@ -58,7 +58,7 @@ jobs:
       - name: Use Node.js 22.x
         uses: actions/setup-node@v1.4.4
         with:
-          node-version: 24
+          node-version: 26
       - name: Setup Java JDK
         uses: actions/setup-java@v1.4.3
         with:
