@@ -37,5 +37,5 @@ jobs:
       # (upstream: PrismarineJS/prismarine-windows#143, open, no release). Mindcraft carries the same patch.
       - run: patch -p1 < .github/estate/prismarine-windows+2.10.0.patch
       - run: npm run lint
-      - name: Tests on 26.4 (internal + external)
-        run: npm run mocha_test -- --retries 3 -g "26.4v"
+      - name: Tests on 26.4 and 26.4.1 (internal + external)
+        run: npm run mocha_test -- --retries 3 -g "26\.4(\.1)?v"
